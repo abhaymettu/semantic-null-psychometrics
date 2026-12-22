@@ -8,7 +8,7 @@
 
 Wording enters a likelihood model of the response covariance as a fixed kernel, and the test is an item-label permutation null that reruns the whole fit. The question is therefore whether the kernel's item correspondence matters, not only whether two similarity matrices correlate.
 
-**Result:** on the DASS-42 (n = 34,583) with three embedding models, the real item wording beats all 100 permutations of the item labels and predicts items left out of fitting. What it cannot give is the share of the structure that is wording: with every item keyed the same way, that share is not identified.
+**Result:** on the DASS-42 (n = 34,583) with three embedding models, the real item wording beats all 100 permutations of the item labels and predicts items left out of fitting. What it cannot give is the share of the structure that is wording. In this model, with every item keyed the same way, a free kernel level, one global kernel scale and a free equal-loading term, that share is not identified.
 
 [![Observed item correlations on the DASS-42, grouped by scale](https://abhaymettu.com/images/work/semantic-null.png)](https://abhaymettu.com/research/semantic-null/)
 
@@ -48,7 +48,7 @@ Details, limits and the full argument are in the paper (citation below).
 
 ## What is not here, and why
 
-The study's results are computed from the DASS-42 response file posted by the Open-Source Psychometrics Project. That file carries no licence, so this repository contains **no response data and no statistic computed from it**. A SHA-256 of the host file and a git object id (SHA-1) of the rebuilt correlation matrix are kept so a rebuild can be checked; no aggregates, fitted outputs, figures or manuscript are included. The code above rebuilds the aggregates and the real-data analyses from a copy you download yourself (`data/README.md`).
+The study's results are computed from the DASS-42 response file posted by the Open-Source Psychometrics Project. That file carries no licence, so this repository contains **no response rows**. It does show a few aggregates: the sample size, the permutation counts quoted above, and the 42 by 42 correlation heatmap in `docs/fig1_heatmaps_stacked.png`, which also shows two fitted components. A SHA-256 of the host file and a git object id (SHA-1) of the rebuilt correlation matrix are kept so a rebuild can be checked. The correlation matrix itself, the fitted outputs and the manuscript are not included. The code above rebuilds the aggregates from a copy you download yourself (`data/README.md`).
 
 Simulation and sampler-calibration code tied to that sample, and tests that check the private frozen outputs (including the permutation-null checker, which records statistics of the real fits), are also left out. `embed/MANIFEST.json` describes the full embedding run of the study, so it also names files not distributed here.
 
@@ -56,9 +56,9 @@ Simulation and sampler-calibration code tied to that sample, and tests that chec
 
 - The model, the fitting code and the unit tests, including the exact identification counterexamples.
 - The embedding inputs: every kernel in `embed/out/` is recomputed from the item text by `embed/pipeline.py`.
-- The DASS-42 aggregates and effective n, once you download the response file yourself (`data/README.md`).
+- The DASS-42 aggregates and effective n, once you download the response file yourself (`data/README.md`). I have not run the other real-data drivers from a fresh clone.
 
-The analysis drivers keep the integrity checks of the original frozen runs. `integration/r3_heldout.py check-inputs` verifies the correlation matrix against its git history in the original repository (`smoothing_history`), and a clone of this repository has no such history, so the held-out run stops at that check until you remove it. The fitted outputs, permutation nulls and figures behind the paper are not distributed (see above).
+The analysis drivers keep the integrity checks of the original frozen runs. `integration/r3_heldout.py check-inputs` verifies the correlation matrix against its git history in the original repository (`smoothing_history`), and a clone of this repository has no such history. It also hashes the original run's protocol files, which are not here. So the held-out run and its permutations **do not run from this repository**, even with the response file. The results behind the paper are reported by me and can't be regenerated from a clone.
 
 ## Design decisions
 
